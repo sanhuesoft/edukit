@@ -40,6 +40,7 @@ import {
 } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import { useTheme } from "@/context/ThemeContext";
+import { MobileWarningDialog } from "./MobileWarningDialog";
 import { StepJornada } from "./steps/StepJornada";
 import { StepCursos } from "./steps/StepCursos";
 import { StepSalas } from "./steps/StepSalas";
@@ -370,6 +371,7 @@ export function HorariosWorkspace({ user }: { user: SessionUser }) {
   if (loading || !setup) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-background">
+        <MobileWarningDialog onLogout={handleLogout} />
         <div className="flex items-center gap-2.5 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin text-primary" />
           Cargando espacio de trabajo...
@@ -380,6 +382,7 @@ export function HorariosWorkspace({ user }: { user: SessionUser }) {
 
   return (
     <div className="flex h-full w-full overflow-hidden bg-background">
+      <MobileWarningDialog onLogout={handleLogout} />
       {/* Sidebar fija izquierda con los 8 pasos */}
       <aside className="flex w-64 shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground">
         {/* Marca */}
