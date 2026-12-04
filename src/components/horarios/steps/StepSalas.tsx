@@ -49,6 +49,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import type { CourseDTO, RoomDTO, SchoolSetupPayload } from "../types";
 
 interface StepSalasProps {
@@ -297,7 +298,6 @@ export function StepSalas({ setup, onRefresh, onNextStep }: StepSalasProps) {
             <div className="flex items-center gap-2">
               <h1 className="text-base font-semibold tracking-tight">3. Salas</h1>
               <Badge variant="secondary">{setup.rooms.length}</Badge>
-              <HelpTip text="Define si los cursos tienen una sala fija o si los estudiantes rotan por asignatura, crea salas sugeridas por curso y agrega recintos adicionales (laboratorios, gimnasio, computación)." />
             </div>
             <TabsList className="h-8">
               <TabsTrigger value="modalidad" className="gap-1.5 text-xs">
@@ -325,6 +325,8 @@ export function StepSalas({ setup, onRefresh, onNextStep }: StepSalasProps) {
             </Button>
           </div>
         </div>
+
+        <StepGuideCard stepId="salas" />
 
         {/* Sub-paso 3.1: Modalidad de uso de salas */}
         <TabsContent value="modalidad" className="m-0 flex-1 overflow-auto p-6">

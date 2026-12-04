@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import type { CourseSubjectDTO, SchoolSetupPayload } from "../types";
 
 interface StepPlanEstudiosProps {
@@ -373,12 +374,13 @@ export function StepPlanEstudios({
       <div className="flex items-center justify-between border-b bg-background px-6 py-3">
         <div className="flex items-center gap-2">
           <h1 className="text-base font-semibold tracking-tight">6. Plan de estudios</h1>
-          <HelpTip text="Selecciona cada curso a la izquierda y define sus asignaturas, docente titular, bloques semanales y si pertenece a un grupo sincronizado (ej. Electivos o Talleres simultáneos)." />
         </div>
         <Button size="sm" onClick={onNextStep}>
           Continuar a Reglas
         </Button>
       </div>
+
+      <StepGuideCard stepId="plan" />
 
       <div className="flex flex-1 overflow-hidden">
         {/* Lista maestra de cursos a la izquierda */}

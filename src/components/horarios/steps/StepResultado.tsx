@@ -47,7 +47,7 @@ import {
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
 import { useToast } from "@/components/ui/toast";
-import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import type {
   ConflictAuditResult,
   PreconditionResult,
@@ -520,7 +520,6 @@ export function StepResultado({
             <h1 className="whitespace-nowrap text-base font-semibold tracking-tight">
               8. Resultado
             </h1>
-            <HelpTip text="Genera la propuesta de horarios y revísala por curso, por docente, por sala o en la sábana maestra. Puedes arrastrar bloques para permutarlos y fijarlos con candado." />
           </div>
 
           {setup.versions.length > 0 && (
@@ -638,6 +637,8 @@ export function StepResultado({
           )}
         </div>
       </div>
+
+      <StepGuideCard stepId="resultado" />
 
       {/* Sub-barra de vistas (Por Curso, Por Docente, Por Sala, Sábana Maestra) */}
       <div className="flex items-center justify-between border-b bg-muted/20 px-6 py-2">

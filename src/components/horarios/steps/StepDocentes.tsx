@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import { ColorPalettePicker } from "../ColorPalettePicker";
 import type { SchoolSetupPayload, TeacherDTO } from "../types";
 
@@ -223,7 +224,6 @@ export function StepDocentes({ setup, onRefresh, onNextStep }: StepDocentesProps
         <div className="flex items-center gap-2">
           <h1 className="text-base font-semibold tracking-tight">5. Docentes</h1>
           <Badge variant="secondary">{setup.teachers.length}</Badge>
-          <HelpTip text="Registra el cuerpo docente con su contrato, tope Ley 20.903 y las asignaturas que puede impartir para facilitar el filtrado en el Plan de estudios." />
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -244,6 +244,8 @@ export function StepDocentes({ setup, onRefresh, onNextStep }: StepDocentesProps
           </Button>
         </div>
       </div>
+
+      <StepGuideCard stepId="docentes" />
 
       <div className="flex items-center gap-3 border-b bg-muted/20 px-6 py-2.5">
         <div className="relative w-72">

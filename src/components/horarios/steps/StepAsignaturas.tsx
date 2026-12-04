@@ -50,6 +50,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import { ColorPalettePicker } from "../ColorPalettePicker";
 import type { SchoolSetupPayload, SubjectDTO } from "../types";
 
@@ -296,7 +297,6 @@ export function StepAsignaturas({
                 4. Asignaturas
               </h1>
               <Badge variant="secondary">{setup.subjects.length}</Badge>
-              <HelpTip text="Elige asignaturas del catálogo oficial MINEDUC (Parvularia, Plan común, Electivos HC o especialidades TP) o crea nuevas, y asígnales un color para identificarlas en la grilla." />
             </div>
             <TabsList className="h-8 shrink-0">
               <TabsTrigger value="PARVULARIA" className="gap-1.5 text-xs">
@@ -331,6 +331,8 @@ export function StepAsignaturas({
             </Button>
           </div>
         </div>
+
+        <StepGuideCard stepId="asignaturas" />
 
         {/* Catálogo MINEDUC (Parvularia, Plan común, Electivos, TP) */}
         {isCatalogTab && (

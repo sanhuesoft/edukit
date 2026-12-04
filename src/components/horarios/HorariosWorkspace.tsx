@@ -54,18 +54,9 @@ import type {
   PreconditionResult,
   ScheduleVersionDetailDTO,
   SchoolSetupPayload,
+  StepId,
 } from "./types";
 import type { SessionUser } from "@/lib/auth";
-
-type StepId =
-  | "jornada"
-  | "cursos"
-  | "salas"
-  | "asignaturas"
-  | "docentes"
-  | "plan"
-  | "reglas"
-  | "resultado";
 
 const STEPS_ORDER: StepId[] = [
   "jornada",

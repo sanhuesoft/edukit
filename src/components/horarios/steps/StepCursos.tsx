@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import type { CourseDTO, SchoolSetupPayload } from "../types";
 
 interface StepCursosProps {
@@ -187,7 +188,6 @@ export function StepCursos({ setup, onRefresh, onNextStep }: StepCursosProps) {
         <div className="flex items-center gap-2">
           <h1 className="text-base font-semibold tracking-tight">2. Cursos</h1>
           <Badge variant="secondary">{setup.courses.length}</Badge>
-          <HelpTip text="Agrega los cursos del establecimiento. En el siguiente paso (Salas) podrás crear automáticamente una sala fija para cada curso o configurar salas rotativas." />
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -204,6 +204,8 @@ export function StepCursos({ setup, onRefresh, onNextStep }: StepCursosProps) {
           </Button>
         </div>
       </div>
+
+      <StepGuideCard stepId="cursos" />
 
       <div className="flex items-center gap-3 border-b bg-muted/20 px-6 py-2.5">
         <div className="relative w-72">

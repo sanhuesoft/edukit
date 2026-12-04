@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import type { BellScheduleDTO, SchoolSetupPayload } from "../types";
 
 interface StepJornadaProps {
@@ -282,7 +283,6 @@ export function StepJornada({ setup, onRefresh, onNextStep }: StepJornadaProps) 
             1. Jornada
           </h1>
           <Badge variant="secondary">{setup.bellSchedules.length}</Badge>
-          <HelpTip text="Define las jornadas horarias del establecimiento (ej. Básica, Media o General) y sus bloques pedagógicos, recreos y almuerzo." />
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button size="sm" variant="outline" onClick={() => setCreateOpen(true)}>
@@ -294,6 +294,8 @@ export function StepJornada({ setup, onRefresh, onNextStep }: StepJornadaProps) 
           </Button>
         </div>
       </div>
+
+      <StepGuideCard stepId="jornada" />
 
       {/* Columnas estilo sidebar maestro-detalle */}
       <div className="flex flex-1 overflow-hidden">

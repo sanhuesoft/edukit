@@ -17,6 +17,16 @@ import type {
 } from "@/services/TimetableSolverService";
 import type { SubstitutionSlotPlan } from "@/services/ScheduleOperationsService";
 
+export type StepId =
+  | "jornada"
+  | "cursos"
+  | "salas"
+  | "asignaturas"
+  | "docentes"
+  | "plan"
+  | "reglas"
+  | "resultado";
+
 export interface TimeSlotDTO {
   id: string;
   bellScheduleId: string;

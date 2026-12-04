@@ -68,6 +68,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/components/ui/toast";
 import { HelpTip } from "../HelpTip";
+import { StepGuideCard } from "../StepGuideCard";
 import type { SchedulingRuleDTO, SchoolSetupPayload } from "../types";
 
 interface StepReglasProps {
@@ -486,7 +487,6 @@ export function StepReglas({ setup, onRefresh, onNextStep }: StepReglasProps) {
             <div className="flex items-center gap-2">
               <h1 className="text-base font-semibold tracking-tight">7. Reglas</h1>
               <Badge variant="secondary">{visibleActiveRules.length} activas</Badge>
-              <HelpTip text="Configura reglas estrictas (obligatorias) o flexibles (prioritarias). Usa el asistente de IA arriba si tienes dudas sobre qué regla aplicar." />
             </div>
             <TabsList className="h-8">
               <TabsTrigger value="catalogo" className="gap-1.5 text-xs">
@@ -503,6 +503,8 @@ export function StepReglas({ setup, onRefresh, onNextStep }: StepReglasProps) {
             Ir a Resultado
           </Button>
         </div>
+
+        <StepGuideCard stepId="reglas" />
 
         {/* Asistente IA de Reglas (OpenAI) arriba */}
         <div className="shrink-0 border-b bg-muted/25 px-6 py-3">
