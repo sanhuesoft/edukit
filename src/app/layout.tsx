@@ -16,7 +16,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   title: "ProfeKit Horarios — Horarios Escolares Inteligentes para Chile",
   description:
-    "Genera horarios escolares sin choques, adaptados a la Ley 20.903, PIE y la realidad de colegios chilenos. Cotización a medida por ProfeKit SpA con boleta y factura electrónica.",
+    "Genera horarios escolares sin choques, adaptados a la Ley 20.903, PIE y la realidad de colegios chilenos. Licencia individual desde $19.990 al mes y plan Institucional con factura electrónica.",
   icons: {
     icon: [
       { url: withBasePath("/isotipo_450.png"), type: "image/png" },

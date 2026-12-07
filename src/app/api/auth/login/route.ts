@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const token = signSessionToken(user.id);
+    const token = signSessionToken(user.id, undefined, { sso: false });
     const response = NextResponse.json({
       user: {
         id: user.id,

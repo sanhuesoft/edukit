@@ -26,6 +26,7 @@ import { EduKitLogo } from "@/components/EduKitLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { PricingPlans } from "./PricingPlans";
 import { TimetableShowcase } from "./TimetableShowcase";
 import {
   ContactFormModal,
@@ -102,9 +103,9 @@ const CAPABILITY_PILLARS = [
 
 const FAQ_ITEMS = [
   {
-    question: "¿Por qué no publican precios fijos en esta página?",
+    question: "¿Cuánto cuesta ProfeKit Horarios?",
     answer:
-      "Cada establecimiento tiene una realidad distinta: cantidad de cursos, jornadas, sedes y nivel de acompañamiento requerido. Por eso no trabajamos con tarifas rígidas publicadas; evaluamos tu caso mediante el formulario y te enviamos una propuesta formal ajustada exactamente a lo que necesitas.",
+      "La licencia individual cuesta $19.990 al mes, $49.990 por 3 meses, $79.990 por 6 meses o $139.990 al año. El plan Institucional parte desde $299.990 + IVA al año; el valor final depende del tamaño de tu establecimiento y del acompañamiento que necesites, y te lo enviamos en una cotización formal.",
   },
   {
     question: "¿Podemos concertar una reunión antes de tomar una decisión?",
@@ -114,13 +115,13 @@ const FAQ_ITEMS = [
   {
     question: "¿Son una empresa constituida? ¿Emiten boleta o factura electrónica?",
     answer:
-      "Sí. ProfeKit Horarios es desarrollado y operado por ProfeKit SpA, una empresa chilena legalmente constituida. Emitimos boleta electrónica y factura electrónica válidas ante el SII, además de cotizaciones formales para revisión del sostenedor o equipo administrativo.",
+      "Sí. ProfeKit Horarios es desarrollado y operado por ProfeKit SpA, una empresa chilena legalmente constituida. Emitimos documentos tributarios electrónicos válidos ante el SII. La factura electrónica está disponible en el plan Institucional, junto con cotizaciones formales para revisión del sostenedor o equipo administrativo.",
   },
   {
     question:
       "Soy profesor, jefe de UTP o consultor: ¿puedo contratarlo por mi cuenta sin pasar por el sostenedor?",
     answer:
-      "Sí. También ofrecemos licencias individuales para profesores, jefes de UTP, coordinadores o profesionales que arman horarios de manera independiente. Solo debes escribirnos usando el formulario exclusivo para profesores y te enviaremos las condiciones con boleta o factura electrónica.",
+      "Sí. La licencia individual se contrata en línea con tu cuenta de ProfeKit, por 1, 3, 6 o 12 meses. No incluye asistencia ni factura electrónica: si las necesitas, solicita el plan Institucional.",
   },
   {
     question:
@@ -210,10 +211,10 @@ export function HorariosLanding() {
               Beneficios
             </a>
             <a
-              href="#modalidades"
+              href="#planes"
               className="transition-colors hover:text-foreground"
             >
-              Modalidades
+              Planes
             </a>
             <a
               href="#respaldo"
@@ -283,11 +284,11 @@ export function HorariosLanding() {
                 Beneficios
               </a>
               <a
-                href="#modalidades"
+                href="#planes"
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-md px-2 py-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
               >
-                Modalidades
+                Planes
               </a>
               <a
                 href="#respaldo"
@@ -536,156 +537,30 @@ export function HorariosLanding() {
           </div>
         </section>
 
-        {/* TWO PATHS / CONTRACTING (ZERO PUBLIC PRICES) */}
+        {/* PLANES Y PRECIOS */}
         <section
-          id="modalidades"
+          id="planes"
           className="scroll-mt-20 border-y border-border/70 bg-muted/30 py-20 sm:py-24"
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                Modalidades de contratación
+                Planes y precios
               </p>
               <h2 className="mt-2.5 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Cotización a medida, según quién lo necesita
+                Elige según quién lo necesita
               </h2>
               <p className="mt-3 text-pretty text-base text-muted-foreground">
-                No trabajamos con planes rígidos ni precios publicados. Evaluamos
-                tu caso directamente a través de nuestro formulario para darte una
-                propuesta clara y formal.
+                Contrata en línea por tu cuenta o pide una propuesta formal para
+                tu establecimiento.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-              {/* Primary Card: Institutions / Companies */}
-              <article className="relative flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-primary bg-card p-7 shadow-xl shadow-primary/10 sm:p-9 lg:col-span-7">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                    <Building2 className="h-3.5 w-3.5" />
-                    Opción principal · Instituciones
-                  </span>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    Factura electrónica SII
-                  </span>
-                </div>
-
-                <div className="mt-6">
-                  <h3 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                    Para Colegios, Liceos y Sostenedores
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                    Diseñamos una propuesta formal ajustada al tamaño y realidad
-                    de tu establecimiento o red educacional, con demostración en
-                    vivo antes de contratar.
-                  </p>
-                </div>
-
-                <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {[
-                    "Reunión de demostración en vivo por videollamada",
-                    "Cotización formal lista para Dirección o Sostenedor",
-                    "Emisión de factura electrónica (o boleta) SII",
-                    "Acceso completo para tu equipo de gestión/UTP",
-                    "Soporte directo en Chile por el equipo de ProfeKit",
-                    "Acompañamiento inicial para partir sin fricción",
-                  ].map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-foreground"
-                    >
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row">
-                  <Button
-                    type="button"
-                    size="lg"
-                    className="flex-1 cursor-pointer font-semibold"
-                    onClick={() => openInstitutionModal(false)}
-                  >
-                    Solicitar cotización institucional
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    type="button"
-                    size="lg"
-                    variant="outline"
-                    className="cursor-pointer font-semibold"
-                    onClick={() => openInstitutionModal(true)}
-                  >
-                    <CalendarClock className="h-4 w-4 text-primary" />
-                    Concertar reunión
-                  </Button>
-                </div>
-              </article>
-
-              {/* Secondary Card: Individual Teachers (Explicitly Separate Form) */}
-              <article className="flex flex-col justify-between rounded-2xl border border-border bg-card p-7 shadow-sm sm:p-9 lg:col-span-5">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-3 py-1 text-xs font-semibold text-foreground">
-                      <GraduationCap className="h-3.5 w-3.5 text-primary" />
-                      También vendemos a profesores
-                    </span>
-                  </div>
-
-                  <h3 className="mt-6 text-2xl font-bold tracking-tight text-foreground">
-                    Licencia Individual para Profesores y UTP
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    ¿Eres profesor, jefe de UTP o coordinador y prefieres
-                    adquirirlo por tu cuenta sin esperar aprobación del
-                    sostenedor, o prestas servicios de armado de horarios?
-                  </p>
-
-                  <div className="mt-5 rounded-xl border border-border/80 bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
-                    <strong className="font-semibold text-foreground">
-                      Atención por canal separado:
-                    </strong>{" "}
-                    Las consultas de profesores se gestionan a través de un{" "}
-                    <strong className="text-foreground">
-                      formulario independiente
-                    </strong>{" "}
-                    al de colegios y empresas, con emisión de boleta o factura
-                    electrónica.
-                  </div>
-
-                  <ul className="mt-5 space-y-2.5">
-                    {[
-                      "Compra particular sin trámites institucionales",
-                      "Ideal para UTP, coordinadores o consultores",
-                      "Boleta o factura electrónica a tu nombre",
-                      "Respuesta directa con opciones a tu medida",
-                    ].map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-sm text-foreground/90"
-                      >
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-8 border-t border-border pt-6">
-                  <Button
-                    type="button"
-                    size="lg"
-                    variant="secondary"
-                    className="w-full cursor-pointer font-semibold"
-                    onClick={openTeacherModal}
-                  >
-                    <GraduationCap className="h-4 w-4 text-primary" />
-                    Ir al formulario para profesores
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                </div>
-              </article>
-            </div>
+            <PricingPlans
+              onQuote={() => openInstitutionModal(false)}
+              onMeeting={() => openInstitutionModal(true)}
+              onTeacherQuestion={openTeacherModal}
+            />
           </div>
         </section>
 
@@ -735,8 +610,8 @@ export function HorariosLanding() {
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     Emitimos documentación tributaria electrónica válida ante el
-                    Servicio de Impuestos Internos, tanto para sostenedores y
-                    colegios como para compras particulares.
+                    Servicio de Impuestos Internos. La factura electrónica está
+                    disponible en el plan Institucional.
                   </p>
                 </div>
 
@@ -902,11 +777,11 @@ export function HorariosLanding() {
                     <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                     <div>
                       <p className="text-sm font-semibold text-foreground">
-                        Boleta o factura electrónica SII
+                        Factura electrónica SII
                       </p>
                       <p className="text-xs leading-relaxed text-muted-foreground">
-                        Documentación tributaria electrónica disponible en ambas
-                        modalidades.
+                        Disponible en el plan Institucional. La licencia
+                        individual no la incluye.
                       </p>
                     </div>
                   </div>
@@ -1025,8 +900,8 @@ export function HorariosLanding() {
               <a href="#beneficios" className="hover:text-foreground">
                 Beneficios
               </a>
-              <a href="#modalidades" className="hover:text-foreground">
-                Modalidades
+              <a href="#planes" className="hover:text-foreground">
+                Planes
               </a>
               <a href="#respaldo" className="hover:text-foreground">
                 ProfeKit SpA

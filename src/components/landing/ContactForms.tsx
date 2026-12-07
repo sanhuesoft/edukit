@@ -416,7 +416,7 @@ export function TeacherContactForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [taxDocument, setTaxDocument] = useState<
-    "boleta" | "factura" | "por_definir"
+    "boleta" | "por_definir"
   >("boleta");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
@@ -603,11 +603,10 @@ export function TeacherContactForm({
           <ReceiptText className="h-3.5 w-3.5 text-primary" />
           Documento tributario que necesitas
         </Label>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           {(
             [
               { value: "boleta", label: "Boleta electrónica" },
-              { value: "factura", label: "Factura electrónica" },
               { value: "por_definir", label: "Por definir" },
             ] as const
           ).map((option) => (
@@ -665,8 +664,8 @@ export function TeacherContactForm({
       </Button>
 
       <p className="text-center text-[11px] text-muted-foreground">
-        Atención directa por <strong>ProfeKit SpA</strong> · Boleta o factura
-        electrónica SII.
+        La licencia individual no incluye asistencia ni factura electrónica. Si
+        las necesitas, solicita el plan Institucional.
       </p>
     </form>
   );

@@ -4,7 +4,14 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
 import { BASE_PATH, withBasePath } from "@/lib/basePath";
-import { getProfekitSsoConfig, PROFEKIT_SSO_STATE_COOKIE } from "@/lib/profekitSso";
+import {
+  computeProfekitSessionSig,
+  EDUKIT_SSO_BACKOFF_COOKIE,
+  getProfekitSsoConfig,
+  PROFEKIT_IMPERSONATION_COOKIE,
+  PROFEKIT_SESSION_COOKIE,
+  PROFEKIT_SSO_STATE_COOKIE,
+} from "@/lib/profekitSso";
 import {
   PROFEKIT_ONBOARDING_COOKIE,
   PROFEKIT_ONBOARDING_MAX_AGE,
@@ -128,14 +135,29 @@ export async function GET(request: Request) {
       return loginErrorRedirect("school_inactive");
     }
 
+    const pkSig = computeProfekitSessionSig(
+      cookieStore.get(PROFEKIT_SESSION_COOKIE)?.value,
+      cookieStore.get(PROFEKIT_IMPERSONATION_COOKIE)?.value
+    );
+
     const response = NextResponse.redirect(new URL(withBasePath("/app"), appOrigin));
-    response.cookies.set(SESSION_COOKIE_NAME, signSessionToken(user.id), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: BASE_PATH,
-      maxAge: 60 * 60 * 24 * 7,
-    });
+    response.cookies.set(
+      SESSION_COOKIE_NAME,
+      signSessionToken(user.id, undefined, {
+        sso: true,
+        pkId: payload.user?.id?.trim() || null,
+        pkEmail: email,
+        pkSig,
+      }),
+      {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: BASE_PATH,
+        maxAge: 60 * 60 * 24 * 7,
+      }
+    );
+    response.cookies.delete({ name: EDUKIT_SSO_BACKOFF_COOKIE, path: BASE_PATH });
     return response;
   } catch (err) {
     console.error("Error in ProfeKit SSO callback:", err);

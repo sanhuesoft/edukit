@@ -1,7 +1,93 @@
+import { createHash } from "node:crypto";
 import { BASE_PATH } from "@/lib/basePath";
 
 export const PROFEKIT_SSO_STATE_COOKIE = "profekit_sso_state";
 export const PROFEKIT_SSO_STATE_MAX_AGE = 60 * 10; // 10 minutos
+export const PROFEKIT_SESSION_COOKIE = "profekit_session";
+export const PROFEKIT_IMPERSONATION_COOKIE = "profekit_impersonation";
+export const EDUKIT_SSO_BACKOFF_COOKIE = "edukit_sso_sync_backoff";
+export const EDUKIT_SSO_BACKOFF_MAX_AGE = 30; // 30 s tras error transitorio de red
+
+export type ProfekitSessionCheckResult =
+  | { ok: true; authenticated: false }
+  | {
+      ok: true;
+      authenticated: true;
+      user: {
+        id: string;
+        email: string;
+        name: string;
+        role: string;
+        impersonating: boolean;
+      };
+    }
+  | { ok: false };
+
+/**
+ * Calcula una huella SHA-256 de las cookies de sesión de ProfeKit.
+ * Devuelve `null` cuando no hay cookie `profekit_session`.
+ */
+export function computeProfekitSessionSig(
+  sessionToken?: string | null,
+  impersonationToken?: string | null
+): string | null {
+  const token = sessionToken?.trim();
+  if (!token) return null;
+  const imp = impersonationToken?.trim() ?? "";
+  return createHash("sha256").update(`${token}:${imp}`).digest("base64url");
+}
+
+/** Valida que `next` sea una ruta interna relativa segura (sin abrir redirects externos ni bucles). */
+export function sanitizeNextPath(raw?: string | null, fallback = "/app"): string {
+  if (!raw) return fallback;
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return fallback;
+  if (trimmed.startsWith("/api/auth/profekit/sync")) return fallback;
+  return trimmed;
+}
+
+export async function fetchProfekitSession(
+  config: { ssoBaseUrl: string; clientId: string; clientSecret: string },
+  sessionToken: string,
+  impersonationToken?: string | null
+): Promise<ProfekitSessionCheckResult> {
+  if (!config.clientSecret) return { ok: false };
+  try {
+    const response = await fetch(`${config.ssoBaseUrl}/api/sso/session`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        client_id: config.clientId,
+        client_secret: config.clientSecret,
+        session_token: sessionToken,
+        impersonation_token: impersonationToken || null,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!response.ok) return { ok: false };
+    const data = (await response.json()) as {
+      authenticated?: boolean;
+      user?: { id?: string; email?: string; name?: string; role?: string; impersonating?: boolean };
+    };
+    if (!data.authenticated || !data.user?.id || !data.user?.email) {
+      return { ok: true, authenticated: false };
+    }
+    return {
+      ok: true,
+      authenticated: true,
+      user: {
+        id: data.user.id,
+        email: data.user.email.trim().toLowerCase(),
+        name: data.user.name?.trim() || "",
+        role: data.user.role || "TEACHER",
+        impersonating: Boolean(data.user.impersonating),
+      },
+    };
+  } catch {
+    return { ok: false };
+  }
+}
 
 function normalizeBaseUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim().replace(/\/$/, "");
@@ -71,6 +157,8 @@ export function getProfekitSsoErrorMessage(errorCode: string | null | undefined)
       return "Tu cuenta de ProfeKit Horarios está inactiva.";
     case "school_inactive":
       return "El establecimiento asociado a tu cuenta no está activo.";
+    case "profekit_logged_out":
+      return "Tu sesión en ProfeKit se cerró. Vuelve a iniciar sesión para continuar.";
     default:
       return "Ocurrió un inconveniente durante el inicio de sesión con ProfeKit. Por favor reintenta.";
   }

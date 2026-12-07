@@ -4,6 +4,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { SESSION_COOKIE_NAME, signSessionToken } from "@/lib/auth";
+import {
+  computeProfekitSessionSig,
+  PROFEKIT_IMPERSONATION_COOKIE,
+  PROFEKIT_SESSION_COOKIE,
+} from "@/lib/profekitSso";
 import { BASE_PATH } from "@/lib/basePath";
 import {
   formatRbd,
@@ -78,14 +83,27 @@ export async function POST(request: Request) {
       }
     );
 
+    const pkSig = computeProfekitSessionSig(
+      cookieStore.get(PROFEKIT_SESSION_COOKIE)?.value,
+      cookieStore.get(PROFEKIT_IMPERSONATION_COOKIE)?.value
+    );
+
     const response = NextResponse.json({ ok: true });
-    response.cookies.set(SESSION_COOKIE_NAME, signSessionToken(admin.id), {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: BASE_PATH,
-      maxAge: 60 * 60 * 24 * 7,
-    });
+    response.cookies.set(
+      SESSION_COOKIE_NAME,
+      signSessionToken(admin.id, undefined, {
+        sso: true,
+        pkEmail: onboarding.email,
+        pkSig,
+      }),
+      {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: BASE_PATH,
+        maxAge: 60 * 60 * 24 * 7,
+      }
+    );
     response.cookies.set(PROFEKIT_ONBOARDING_COOKIE, "", { httpOnly: true, path: BASE_PATH, maxAge: 0 });
     return response;
   } catch (err) {
