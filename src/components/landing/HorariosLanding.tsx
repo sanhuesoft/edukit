@@ -105,7 +105,7 @@ const FAQ_ITEMS = [
   {
     question: "¿Cuánto cuesta ProfeKit Horarios?",
     answer:
-      "La licencia individual cuesta $19.990 al mes, $49.990 por 3 meses, $79.990 por 6 meses o $139.990 al año. El plan Institucional parte desde $299.990 + IVA al año; el valor final depende del tamaño de tu establecimiento y del acompañamiento que necesites, y te lo enviamos en una cotización formal.",
+      "La licencia individual cuesta $19.990 al mes, $49.990 por 3 meses, $79.990 por 6 meses o $139.990 al año. El plan Institucional parte desde $99.990 + IVA; el valor final depende del tamaño de tu establecimiento y del acompañamiento que necesites, y te lo enviamos en una cotización formal.",
   },
   {
     question: "¿Podemos concertar una reunión antes de tomar una decisión?",

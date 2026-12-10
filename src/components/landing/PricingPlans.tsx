@@ -16,8 +16,8 @@ const INDIVIDUAL_PLANS = [
   { months: 12, label: "1 año", period: "/ año", renewal: "cada año", amount: 139990 },
 ];
 const MONTHLY_AMOUNT = INDIVIDUAL_PLANS[0].amount;
-/** Valor neto anual desde el que parte la propuesta institucional. */
-const INSTITUTIONAL_FROM_AMOUNT = 299990;
+/** Valor neto desde el que parte la propuesta institucional (sin periodicidad: varía según la cotización). */
+const INSTITUTIONAL_FROM_AMOUNT = 99990;
 const SUBSCRIBE_URL = "https://www.profekit.cl/mi-suscripcion?destacar=horarios";
 
 const INDIVIDUAL_FEATURES = [
@@ -149,13 +149,13 @@ export function PricingPlans({
           </p>
           {/* Mismo alto que el selector de Individual: mantiene alineados precios y botones. */}
           <p className="mt-5 flex min-h-14 items-center justify-center rounded-xl bg-muted px-3 text-center text-[13px] font-semibold text-foreground sm:text-sm">
-            Licencia anual para tu establecimiento
+            Licencia para tu establecimiento
           </p>
           <div className="mb-5 mt-4 lg:min-h-32">
             <p className="flex flex-wrap items-baseline gap-x-1.5 text-[40px] font-semibold leading-tight tracking-tight tabular-nums text-foreground">
               <span className="text-[15px] font-medium tracking-normal text-muted-foreground">Desde</span>
               {formatClp(INSTITUTIONAL_FROM_AMOUNT)}
-              <span className="text-[15px] font-medium tracking-normal text-muted-foreground">+ IVA / año</span>
+              <span className="text-[15px] font-medium tracking-normal text-muted-foreground">+ IVA</span>
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               El valor final depende del tamaño y las necesidades de tu establecimiento.
